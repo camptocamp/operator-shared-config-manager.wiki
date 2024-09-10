@@ -7,7 +7,7 @@ Here we will inspect the possible solutions.
 Create a secret in the project namespace, the operator will read it to be able to create the destination config map.
 
 ❌ Consequence: The operator can read all the secrets of the platform, the RBAC don't allow limiting that:
-https://github.com/kubernetes/kubernetes/issues/56582
+https://github.com/kubernetes/kubernetes/issues/56582.
 
 ## Direct access to key vaults
 
@@ -19,9 +19,9 @@ Make the possibility to the operator to read the secret from the project key vau
 
 Put the secrets in the mutualized key vault and update to operator to create an external secret with a template.
 
-✅ The operator didn't see any secret
+✅ The operator didn't see any secret.
 
-❌ All the secrets will be in the mutualized key vault
+❌ All the secrets will be in the mutualized key vault.
 
 TODO:
 
