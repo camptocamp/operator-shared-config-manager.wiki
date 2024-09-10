@@ -27,3 +27,9 @@ TODO:
 
  - [ ] Create the template (can be a little complex)
  - [ ] Use a secret instead of a ConfigMap
+
+## Reflector
+
+Using [Reflector](https://ramzichbl.github.io/kubernetes-reflector/) to copy secrets between namespaces.
+
+❌ Consequence: reflector can read all the secrets of the platform.
