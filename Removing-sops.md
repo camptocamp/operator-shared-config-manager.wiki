@@ -9,7 +9,7 @@ Create a secret in the project namespace, the operator will read it to be able t
 ❌ Consequence: The operator can read all the secrets of the platform, the RBAC don't allow limiting that:
 https://github.com/kubernetes/kubernetes/issues/56582
 
-## Direct access to Keyvault
+## Direct access to key vaults
 
 Make the possibility to the operator to read the secret from the project key vaults.
 
