@@ -1,0 +1,29 @@
+Currently, we put secrets from sops in the `SharedConfigSource` objects, but we want to remove sops!
+
+Here we will inspect the possible solutions.
+
+## Project secret
+
+Create a secret in the project namespace, the operator will read it to be able to create the destination config map.
+
+❌ Consequence: The operator can read all the secrets of the platform, the RBAC don't allow limiting that:
+https://github.com/kubernetes/kubernetes/issues/56582
+
+## Direct access to Keyvault
+
+Make the possibility to the operator to read the secret from the project key vaults.
+
+❌ The operator will be able to access to all the key vaults!
+
+## Create external secret
+
+Put the secrets in the mutualized key vault and update to operator to create an external secret with a template.
+
+✅ The operator didn't see any secret
+
+❌ All the secrets will be in the mutualized key vault
+
+TODO:
+
+ - [ ] Create the template (can be a little complex)
+ - [ ] Use a secret instead of a ConfigMap
