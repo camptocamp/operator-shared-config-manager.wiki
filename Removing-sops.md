@@ -2,6 +2,32 @@ Currently, we put secrets from sops in the `SharedConfigSource` objects, but we 
 
 Here we will inspect the possible solutions.
 
+## Current situation (simplified version)
+
+In the project:
+```yaml
+apiVersion: camptocamp.com/v3
+kind: SharedConfigSourceInt
+spec:
+  name: zen-carson-2-9
+  content:
+    template_engines:
+      - data:
+          ACCESS_KEY: <secret>
+```
+=> in mutualized
+```yaml
+apiVersion: v1
+kind: ConfigMap
+data:
+  config.yaml: |
+    sources:
+      zen-carson-2-9:
+        template_engines:
+          - data:
+              ACCESS_KEY: <secret>
+```
+
 ## Project secret
 
 Create a secret in the project namespace, the operator will read it to be able to create the destination config map.
@@ -27,6 +53,46 @@ TODO:
 
  - [ ] Create the template (can be a little complex)
  - [ ] Use a secret instead of a ConfigMap
+
+
+### Concreetly
+
+In the project (gmf-demo-int):
+```yaml
+apiVersion: camptocamp.com/v3
+kind: SharedConfigSourceInt
+spec:
+  name: zen-carson-2-9
+  content:
+    template_engines:
+      - data:
+          ACCESS_KEY: {{ .access_key }}
+  external_secret:
+    access_key: <name postfix in keyvault>  
+```
+=> in mutualized
+```yaml
+apiVersion: v1
+kind: ExternalSecret
+spec:
+  data:
+    - remoteRef:
+        key: shared_config_gmf_demo_int_<name postfix in keyvault>
+      secretKey: access_key
+  secretStoreRef: 
+    kind: SecretStore
+    name: gmf-mutualizeint
+  target:
+    name: <a name>
+    template:
+      data:
+        config.yaml: |
+          sources:
+            zen-carson-2-9:
+              template_engines:
+                - data:
+                    ACCESS_KEY: {{ .access_key }}
+```
 
 ## Reflector
 
