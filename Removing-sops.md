@@ -57,7 +57,7 @@ TODO:
 
 ### Concretely
 
-In the project (gmf-demo-int):
+In the project (gmf-demo-int) (use Python templating, d'ont allows to have `{{` for security reason):
 ```yaml
 apiVersion: camptocamp.com/v3
 kind: SharedConfigSourceInt
