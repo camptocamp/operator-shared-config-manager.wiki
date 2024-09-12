@@ -75,13 +75,13 @@ spec:
 apiVersion: v1
 kind: ExternalSecret
 spec:
+  secretStoreRef: 
+    kind: SecretStore
+    name: gmf-mutualizeint
   data:
     - remoteRef:
         key: shared_config_gmf_demo_int_<name postfix in keyvault>
       secretKey: gmf_demo_int_access_key
-  secretStoreRef: 
-    kind: SecretStore
-    name: gmf-mutualizeint
   target:
     name: <a name>
     template:
