@@ -52,7 +52,7 @@ Put the secrets in the mutualized key vault and update to operator to create an 
 TODO:
 
  - [ ] Create the template
- - [ ] Use a secret (from a secret) instead of a ConfigMap
+ - [ ] Use a secret (from an external secret) instead of a ConfigMap
 
 
 ### Concretely
