@@ -55,7 +55,7 @@ TODO:
  - [ ] Use a secret instead of a ConfigMap
 
 
-### Concreetly
+### Concretely
 
 In the project (gmf-demo-int):
 ```yaml
@@ -66,7 +66,7 @@ spec:
   content:
     template_engines:
       - data:
-          ACCESS_KEY: {{ .access_key }}
+          ACCESS_KEY: {access_key}
   external_secret:
     access_key: <name postfix in keyvault>  
 ```
@@ -78,7 +78,7 @@ spec:
   data:
     - remoteRef:
         key: shared_config_gmf_demo_int_<name postfix in keyvault>
-      secretKey: access_key
+      secretKey: gmf_demo_int_access_key
   secretStoreRef: 
     kind: SecretStore
     name: gmf-mutualizeint
@@ -91,7 +91,7 @@ spec:
             zen-carson-2-9:
               template_engines:
                 - data:
-                    ACCESS_KEY: {{ .access_key }}
+                    ACCESS_KEY: {{ .gmf_demo_int_access_key }}
 ```
 
 ## Reflector
