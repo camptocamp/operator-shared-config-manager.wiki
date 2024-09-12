@@ -51,13 +51,13 @@ Put the secrets in the mutualized key vault and update to operator to create an 
 
 TODO:
 
- - [ ] Create the template (can be a little complex)
- - [ ] Use a secret instead of a ConfigMap
+ - [ ] Create the template
+ - [ ] Use a secret (from a secret) instead of a ConfigMap
 
 
 ### Concretely
 
-In the project (gmf-demo-int) (use Python templating, d'ont allows to have `{{` for security reason):
+In the project (gmf-demo-int) (use Python templating, don't allow having `{{` for security reason):
 ```yaml
 apiVersion: camptocamp.com/v3
 kind: SharedConfigSourceInt
